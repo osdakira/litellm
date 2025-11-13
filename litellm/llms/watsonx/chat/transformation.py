@@ -13,7 +13,7 @@ from litellm.types.llms.watsonx import (
     WatsonXModelPattern,
 )
 
-from ....utils import _remove_additional_properties, _remove_strict_from_schema
+from ....utils import _remove_additional_properties, _remove_strict_from_schema, supports_reasoning
 from ...openai.chat.gpt_transformation import OpenAIGPTConfig
 from ..common_utils import IBMWatsonXMixin
 
@@ -69,6 +69,12 @@ class IBMWatsonXChatConfig(IBMWatsonXMixin, OpenAIGPTConfig):
             optional_params["tool_choice_option"] = _tool_choice
         elif _tool_choice is not None:
             optional_params["tool_choice"] = _tool_choice
+
+        if supports_reasoning(model=model, custom_llm_provider="watsonx"):
+            stream_options = optional_params.get("stream_options", {})
+            if stream_options.get("include_usage") is True:
+                optional_params["include_reasoning"] = True
+
         return super().map_openai_params(
             non_default_params, optional_params, model, drop_params
         )

@@ -24100,6 +24100,7 @@
         "mode": "chat",
         "supports_function_calling": false,
         "supports_parallel_function_calling": false,
+        "supports_reasoning": true,
         "supports_vision": false
     },
     "watsonx/sdaia/allam-1-13b-instruct": {
